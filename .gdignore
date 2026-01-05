@@ -1,0 +1,36 @@
+# Godot-specific ignores
+.import/
+.export/
+mono/
+temp/
+
+# Auto-generated files
+*.import
+*.md5
+*.uid
+
+# Build artifacts
+*.apk
+*.pck
+*.x86_64
+*.zip
+
+# User-specific files
+*.project.settings
+*.tscn.local
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Debug logs
+*.log
+logs/

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://f2g8p1t7u9v0w"]
+
+[ext_resource type="Script" path="res://scripts/emf_scanner.gd" id="1_abcde"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.3, 0.1, 0.2)
+
+[node name="EMFScanner" type="Area3D"]
+script = ExtResource("1_abcde")
+
+[node name="EMFScannerMesh" type="MeshInstance3D" parent="."]
+
+[node name="EMFScannerCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_1")
