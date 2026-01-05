@@ -33,7 +33,7 @@ func pick_up(player: Node3D) -> void:
 
 func drop() -> void:
 	is_picked_up = false
-	owner_player = None
+	owner_player = null
 	unequipped.emit()
 	print(equipment_name, " dropped")
 

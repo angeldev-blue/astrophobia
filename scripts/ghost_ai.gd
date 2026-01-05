@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 
 signal ghost_state_changed(new_state: String)
 signal evidence_detected(evidence_type: String)

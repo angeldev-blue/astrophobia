@@ -15,7 +15,7 @@ var jump_velocity: float = 4.5
 var mouse_sensitivity: float = 0.002
 
 var sanity: float = 100.0
-var max_sanitiy: float = 100.0
+var max_sanity: float = 100.0
 var sanity_drain_rate: float = 2.0
 
 var current_equipment: String = ""
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
-	update_sanitiy(delta)
+	update_sanity(delta)
 	
 	if Input.is_action_just_pressed("interact"):
 		interact()
@@ -82,14 +82,14 @@ func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		set_position.rpc(global_position)
 
-func update_sanitiy(delta: float) -> void:
+func update_sanity(delta: float) -> void:
 	var is_in_dark = not get_viewport().get_camera_3d().environment.ambient_light_source == Environment.AMBIENT_LIGHT_SKY
 	var drain_rate = sanity_drain_rate
 	
 	if is_in_dark:
 		sanity -= drain_rate * delta
 	
-	sanity = clamp(sanity, 0, max_sanitiy)
+	sanity = clamp(sanity, 0, max_sanity)
 	sanity_changed.emit(sanity)
 
 func interact() -> void:
@@ -108,4 +108,4 @@ func _on_interaction_area_entered(area: Area3D) -> void:
 
 func _on_interaction_area_exited(area: Area3D) -> void:
 	if equipment_in_range == area.get_parent():
-		equipment_in_range = None
+		equipment_in_range = null
